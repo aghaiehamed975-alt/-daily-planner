@@ -20,6 +20,10 @@ h1{margin:16px 0 6px;font-size:clamp(28px,5vw,46px);line-height:1.55}h1 span{col
 .btn,.icon-btn,.filter{border:1px solid var(--line);border-radius:11px;color:var(--text);background:rgba(6,18,25,.58);transition:.2s}.btn{padding:9px 13px;font-size:12px}.icon-btn{width:37px;height:37px;font-size:16px}.btn:hover,.icon-btn:hover,.filter:hover{border-color:rgba(91,224,208,.5);background:rgba(54,158,155,.13)}
 .date-wrap{position:relative}.date-wrap input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 
+
+.report-panel{margin:17px 0}.report-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.report-head h2{font-size:17px;margin:0}.report-switch{display:flex;gap:6px}.report-tab{border:1px solid rgba(173,145,220,.22);border-radius:10px;padding:8px 12px;background:rgba(14,10,28,.75);color:#c8bddf;font-size:11px}.report-tab.active{border-color:rgba(101,228,212,.48);background:rgba(101,228,212,.1);color:#b9fff0}.report-period{font-size:11px;color:#c3b7df;margin-bottom:12px}.report-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.report-stat{padding:12px;border:1px solid rgba(173,145,220,.13);border-radius:13px;background:rgba(7,8,20,.52)}.report-stat-label{font-size:10px;color:var(--muted);margin-bottom:6px}.report-stat-value{font-size:20px;font-weight:800;color:#e9e0ff}.report-stat-value.green{color:var(--green)}.report-strip{display:flex;align-items:flex-end;gap:7px;overflow-x:auto;padding:14px 2px 8px;scrollbar-width:thin;scrollbar-color:#66518d transparent}.report-strip.weekly{justify-content:space-between}.report-bar-col{flex:0 0 30px;display:flex;flex-direction:column;align-items:center;gap:5px}.report-strip.weekly .report-bar-col{flex:1 0 30px;max-width:70px}.report-bar-track{width:100%;height:72px;display:flex;align-items:flex-end;overflow:hidden;border-radius:8px;background:rgba(183,163,220,.1);border:1px solid rgba(173,145,220,.1)}.report-bar-fill{width:100%;height:0;background:repeating-linear-gradient(135deg,rgba(83,218,139,.78) 0 5px,rgba(49,177,111,.55) 5px 10px);border-radius:6px 6px 0 0;transition:height .2s}.report-day-label{font-size:10px;color:#d8cfeb}.report-day-count{font-size:8px;color:#a9a0bf;white-space:nowrap}.report-caption{font-size:10px;color:var(--muted);line-height:1.9}.exam-banner{display:none;align-items:center;gap:10px;margin:0 0 15px;padding:12px 14px;border-radius:13px;border:1px solid rgba(190,151,255,.34);background:linear-gradient(110deg,rgba(111,72,159,.18),rgba(21,17,39,.72));color:#eee3ff}.exam-banner.show{display:flex}.exam-icon{font-size:20px;color:#c5a6ff}.exam-label{font-size:10px;color:#b9a7d8}.exam-title{font-size:13px;font-weight:800;color:#f0e7ff}.exam-detail{font-size:10px;color:#beb2d4;margin-top:3px}.calendar-exam{position:relative;z-index:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 5px;border-radius:6px;background:rgba(165,125,226,.17);color:#e2ccff;font-size:9px;line-height:1.4}.calendar-cell.has-exam{border-color:rgba(172,135,232,.3)}
+@media(max-width:520px){.report-panel{padding:14px}.report-stats{gap:6px}.report-stat{padding:10px 8px}.report-stat-value{font-size:17px}.report-bar-track{height:58px}.report-bar-col{flex-basis:27px}.report-strip.weekly .report-bar-col{flex-basis:27px}.calendar-exam{font-size:8px;padding:2px 3px}.calendar-cell{min-height:68px}}
+
 .calendar-panel{margin:17px 0}.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.calendar-head h2{font-size:17px;margin:0}.calendar-month-actions{display:flex;align-items:center;gap:9px}.calendar-month-actions strong{font-size:13px;min-width:120px;text-align:center;color:#e9dfff}.calendar-nav{width:34px;height:34px;border:1px solid rgba(173,145,220,.25);border-radius:10px;background:rgba(22,14,38,.72);color:#c4a7ff;font-size:20px}.calendar-weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.calendar-weekday{text-align:center;color:#b7abcF;font-size:10px;padding:7px 0}.calendar-cell{position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:70px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px;padding:9px;border:1px solid rgba(173,145,220,.16);border-radius:13px;background:rgba(9,9,21,.76);color:var(--text);text-align:right}.calendar-cell.selected{border-color:rgba(101,228,212,.72);box-shadow:inset 0 0 0 1px rgba(101,228,212,.17),0 0 18px rgba(48,170,167,.13)}.calendar-cell.today:not(.selected){border-color:rgba(167,139,250,.58)}.calendar-day,.calendar-count{position:relative;z-index:1}.calendar-day{font-size:13px;font-weight:800}.calendar-count{font-size:9px;color:#dbd4ed;white-space:nowrap}.calendar-progress{position:absolute;z-index:0;bottom:0;left:0;right:0;height:var(--progress,0%);border-top:1px solid rgba(139,229,167,.42);background:repeating-linear-gradient(135deg,rgba(83,218,139,.34) 0 5px,rgba(49,177,111,.19) 5px 10px);transition:height .25s ease;pointer-events:none}.calendar-empty{min-height:70px}.routine-field{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid rgba(101,228,212,.2);border-radius:12px;background:rgba(101,228,212,.07)}.routine-field input{accent-color:#5be0d0;width:16px;height:16px;margin:2px 0 0}.routine-field label{font-size:11px;line-height:1.8;color:#d8f5ee}.routine-field small{display:block;color:var(--muted);font-size:10px}
 @media(max-width:520px){.calendar-panel{padding:13px}.calendar-weekdays,.calendar-grid{gap:4px}.calendar-cell{min-height:56px;padding:6px 5px;border-radius:10px}.calendar-empty{min-height:56px}.calendar-day{font-size:12px}.calendar-count{font-size:8px}.calendar-month-actions{gap:5px}.calendar-month-actions strong{min-width:100px;font-size:12px}.calendar-nav{width:30px;height:30px}}
 
@@ -60,6 +64,23 @@ h1{margin:16px 0 6px;font-size:clamp(28px,5vw,46px);line-height:1.55}h1 span{col
     </div>
     <div class="calendar-grid" id="calendarGrid"></div>
   </section>
+  <section class="panel report-panel" aria-label="گزارش پیشرفت">
+    <div class="report-head">
+      <div><h2>گزارش پیشرفت</h2><div class="hint">مرور کارهای انجام‌شده و روند روزها</div></div>
+      <div class="report-switch">
+        <button class="report-tab active" type="button" data-report="week">هفتگی</button>
+        <button class="report-tab" type="button" data-report="month">ماهانه</button>
+      </div>
+    </div>
+    <div class="report-period" id="reportPeriod"></div>
+    <div class="report-stats">
+      <div class="report-stat"><div class="report-stat-label">کل کارها</div><div class="report-stat-value" id="reportTotal">۰</div></div>
+      <div class="report-stat"><div class="report-stat-label">انجام‌شده</div><div class="report-stat-value green" id="reportDone">۰</div></div>
+      <div class="report-stat"><div class="report-stat-label">درصد پیشرفت</div><div class="report-stat-value" id="reportRate">۰٪</div></div>
+    </div>
+    <div class="report-strip weekly" id="reportStrip"></div>
+    <div class="report-caption" id="reportCaption"></div>
+  </section>
   <section class="stats">
     <div class="stat"><div class="stat-label">کل کارها</div><div class="stat-value" id="total">۰</div></div>
     <div class="stat"><div class="stat-label">انجام‌شده</div><div class="stat-value teal" id="done">۰</div></div>
@@ -70,6 +91,7 @@ h1{margin:16px 0 6px;font-size:clamp(28px,5vw,46px);line-height:1.55}h1 span{col
       <div class="panel-head"><div><h2>نقشه‌ی امروز</h2><div class="hint">کارهایت را یکی‌یکی پیش ببر.</div></div>
         <div class="filters"><button class="filter active" data-filter="all">همه</button><button class="filter" data-filter="open">باقی‌مانده</button><button class="filter" data-filter="done">انجام‌شده</button></div>
       </div>
+      <div class="exam-banner" id="examBanner" aria-live="polite"></div>
       <div class="progress"><div class="progress-meta"><span>میزان پیشرفت</span><span id="progressText">۰ از ۰ کار</span></div><div class="track"><div class="fill" id="progressFill"></div></div></div>
       <div class="list" id="taskList"></div>
     </section>
@@ -96,7 +118,7 @@ h1{margin:16px 0 6px;font-size:clamp(28px,5vw,46px);line-height:1.55}h1 span{col
 "use strict";
 const KEY="hamed-daily-planner-v1";
 const $=id=>document.getElementById(id);
-const els={dateTitle:$("dateTitle"),picker:$("datePicker"),total:$("total"),done:$("done"),percent:$("percent"),progressText:$("progressText"),fill:$("progressFill"),list:$("taskList"),form:$("taskForm"),title:$("title"),start:$("start"),end:$("end"),note:$("note"),repeat:$("repeat"),submit:$("submit"),cancel:$("cancel"),importFile:$("importFile"),calendarGrid:$("calendarGrid"),monthTitle:$("monthTitle")};
+const els={dateTitle:$("dateTitle"),picker:$("datePicker"),total:$("total"),done:$("done"),percent:$("percent"),progressText:$("progressText"),fill:$("progressFill"),list:$("taskList"),form:$("taskForm"),title:$("title"),start:$("start"),end:$("end"),note:$("note"),repeat:$("repeat"),submit:$("submit"),cancel:$("cancel"),importFile:$("importFile"),calendarGrid:$("calendarGrid"),monthTitle:$("monthTitle"),examBanner:$("examBanner"),reportPeriod:$("reportPeriod"),reportTotal:$("reportTotal"),reportDone:$("reportDone"),reportRate:$("reportRate"),reportStrip:$("reportStrip"),reportCaption:$("reportCaption")};
 const fmt=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
 const monthFmt=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{year:"numeric",month:"long"});
 const dayFmt=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{day:"numeric"});
@@ -109,7 +131,7 @@ const nums=new Intl.NumberFormat("fa-IR");
 const datePattern=/^\d{4}-\d{2}-\d{2}$/;
 const toKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 const fromKey=k=>{const a=k.split("-").map(Number);return new Date(a[0],a[1]-1,a[2],12)};
-let selected=toKey(new Date()),monthCursor=persianMonthStart(new Date()),filter="all",editing=null,store=load();
+let selected=toKey(new Date()),monthCursor=persianMonthStart(new Date()),filter="all",reportMode="week",editing=null,store=load();
 
 function seedDefaults(){
  const routineDefaults=[
@@ -128,7 +150,7 @@ function seedDefaults(){
    store.__routine.push({id:taskId,title,start:"",end:"",note:""});
   }
  });
- const exams=[
+ const examDefaults=[
   ["2026-12-28","1405/10/7","دینی"],
   ["2026-12-30","1405/10/9","مدیریت خانواده"],
   ["2027-01-02","1405/10/12","زبان خارجی"],
@@ -142,28 +164,23 @@ function seedDefaults(){
   ["2027-01-20","1405/10/30","اجتماعی"],
   ["2027-01-23","1405/11/3","گسسته"]
  ];
- exams.forEach(([date,jalali,subject])=>{
-  if(!Array.isArray(store[date]))store[date]=[];
-  const title="امتحان "+subject;
-  if(!store[date].some(t=>t.title===title||t.id==="exam-"+date)){
-   store[date].push({
-    id:"exam-"+date,
-    title,
-    start:"08:00",
-    end:"",
-    note:"برنامه امتحانی پایه دوازدهم رشته ریاضی؛ "+jalali+"؛ ساعت شروع طبق تصویر: ۸ صبح.",
-    done:false
-   });
+ const defaults=examDefaults.map(([date,jalali,subject])=>({id:"exam-"+date,date,jalali,subject,short:subject==="زبان خارجی"?"زبان":subject==="مدیریت خانواده"?"مدیریت":subject==="سلامت و بهداشت"?"سلامت":subject}));
+ const prior=Array.isArray(store.__exams)?store.__exams:[];
+ const defaultIds=new Set(defaults.map(e=>e.id));
+ store.__exams=prior.filter(e=>e&&e.id&&!defaultIds.has(e.id)).concat(defaults);
+ Object.keys(store).forEach(key=>{
+  if(datePattern.test(key)&&Array.isArray(store[key])){
+   store[key]=store[key].filter(t=>!(t&&((typeof t.id==="string"&&t.id.indexOf("exam-")===0)||(typeof t.title==="string"&&t.title.indexOf("امتحان ")===0))));
   }
  });
- store.__seedVersion=2;
+ store.__seedVersion=3;
  save();
 }
-
 seedDefaults();
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");if(!x||typeof x!=="object"||Array.isArray(x))return {__routine:[],__routineDone:{}};if(!Array.isArray(x.__routine))x.__routine=[];if(!x.__routineDone||typeof x.__routineDone!=="object"||Array.isArray(x.__routineDone))x.__routineDone={};return x}catch(e){return {__routine:[],__routineDone:{}}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){toast("ذخیره‌سازی در مرورگر ممکن نشد؛ فضای ذخیره را بررسی کن.");return false}}
 function dayItems(key=selected){return Array.isArray(store[key])?store[key]:[]}
+function examItems(key=selected){return Array.isArray(store.__exams)?store.__exams.filter(e=>e&&e.date===key):[]}
 function routineItems(){return Array.isArray(store.__routine)?store.__routine:[]}
 function routineDoneIds(key=selected){const d=store.__routineDone&&store.__routineDone[key];return Array.isArray(d)?d:[]}
 function items(){const doneIds=routineDoneIds();return routineItems().map(t=>Object.assign({},t,{done:doneIds.includes(t.id),isRoutine:true})).concat(dayItems().map(t=>Object.assign({},t,{isRoutine:false})))}
@@ -173,6 +190,47 @@ function toast(s){const t=$("toast");t.textContent=s;t.classList.add("show");cle
 function reset(){els.form.reset();editing=null;els.repeat.disabled=false;els.submit.textContent="＋ افزودن به برنامه";els.cancel.classList.remove("show");$("formHeading").textContent="افزودن به برنامه"}
 function setDate(k){selected=k;const d=fromKey(k);monthCursor=persianMonthStart(d);els.picker.value=k;reset();render()}
 function daySummary(key){const routines=routineItems(),checked=routineDoneIds(key),daily=dayItems(key);const total=routines.length+daily.length;const done=routines.filter(t=>checked.includes(t.id)).length+daily.filter(t=>t.done).length;return {total,done}}
+function reportRange(){
+ const selectedDate=fromKey(selected);
+ if(reportMode==="week"){
+  const start=new Date(selectedDate);start.setDate(start.getDate()-((start.getDay()+1)%7));
+  return {start,days:7,label:"هفته‌ی شنبه تا جمعه"};
+ }
+ const start=persianMonthStart(selectedDate);
+ return {start,days:persianMonthLength(start),label:monthFmt.format(start)};
+}
+function renderReport(){
+ const range=reportRange(),stats=[];
+ let total=0,done=0,activeDays=0;
+ for(let i=0;i<range.days;i++){
+  const date=new Date(range.start);date.setDate(date.getDate()+i);
+  const summary=daySummary(toKey(date));
+  total+=summary.total;done+=summary.done;if(summary.total)activeDays++;
+  stats.push({date,summary});
+ }
+ const rate=total?Math.round(done/total*100):0;
+ els.reportPeriod.textContent=reportMode==="week"
+  ? "هفته‌ی انتخاب‌شده: "+fmt.format(range.start)+" تا "+fmt.format(stats[6].date)
+  : "ماه انتخاب‌شده: "+range.label;
+ els.reportTotal.textContent=nums.format(total);
+ els.reportDone.textContent=nums.format(done);
+ els.reportRate.textContent=nums.format(rate)+"٪";
+ els.reportStrip.replaceChildren();
+ els.reportStrip.className="report-strip "+(reportMode==="week"?"weekly":"monthly");
+ stats.forEach(item=>{
+  const col=document.createElement("div");col.className="report-bar-col";
+  const track=document.createElement("div");track.className="report-bar-track";
+  const fill=document.createElement("div");fill.className="report-bar-fill";
+  fill.style.height=(item.summary.total?Math.round(item.summary.done/item.summary.total*100):0)+"%";
+  track.append(fill);
+  const label=document.createElement("span");label.className="report-day-label";label.textContent=dayFmt.format(item.date);
+  const count=document.createElement("span");count.className="report-day-count";count.textContent=item.summary.total?nums.format(item.summary.done)+"/"+nums.format(item.summary.total):"—";
+  col.title=fmt.format(item.date)+"؛ "+item.summary.done+" از "+item.summary.total+" کار";
+  col.append(track,label,count);els.reportStrip.append(col);
+ });
+ els.reportCaption.textContent=nums.format(activeDays)+" روز دارای برنامه از "+nums.format(range.days)+" روز؛ امتحان‌ها در گزارش کارها محاسبه نمی‌شوند.";
+ document.querySelectorAll("[data-report]").forEach(b=>b.classList.toggle("active",b.dataset.report===reportMode));
+}
 function renderCalendar(){
  const first=persianMonthStart(monthCursor),offset=(first.getDay()+1)%7,days=persianMonthLength(first),cellCount=Math.ceil((offset+days)/7)*7;
  els.monthTitle.textContent=monthFmt.format(first);
@@ -184,6 +242,8 @@ function renderCalendar(){
   const date=new Date(first);date.setDate(first.getDate()+day-1);const key=toKey(date),summary=daySummary(key);
   const button=document.createElement("button");button.type="button";button.className="calendar-cell"+(key===selected?" selected":"")+(key===today?" today":"");button.setAttribute("aria-label",fmt.format(date)+(summary.total?"؛ "+summary.done+" از "+summary.total+" کار انجام شده":""));button.setAttribute("aria-pressed",key===selected?"true":"false");
   const number=document.createElement("span");number.className="calendar-day";number.textContent=dayFmt.format(date);button.append(number);
+  const dayExam=examItems(key)[0];
+  if(dayExam){button.classList.add("has-exam");const examLabel=document.createElement("span");examLabel.className="calendar-exam";examLabel.textContent="امتحان "+dayExam.short;button.append(examLabel);}
   if(summary.total){
    const count=document.createElement("span");count.className="calendar-count";count.textContent=nums.format(summary.done)+"/"+nums.format(summary.total)+" کار";button.append(count);
    const progress=document.createElement("span");progress.className="calendar-progress";progress.style.setProperty("--progress",Math.round(summary.done/summary.total*100)+"%");progress.setAttribute("aria-hidden","true");button.append(progress);
@@ -195,8 +255,21 @@ function renderCalendar(){
 }
 function render(){
  const arr=items(),done=arr.filter(x=>x.done).length,total=arr.length,pct=total?Math.round(done/total*100):0;
+ const todaysExams=examItems();els.examBanner.replaceChildren();
+ if(todaysExams.length){
+  els.examBanner.classList.add("show");
+  todaysExams.forEach(exam=>{
+   const icon=document.createElement("span");icon.className="exam-icon";icon.textContent="✦";
+   const info=document.createElement("div");
+   const label=document.createElement("div");label.className="exam-label";label.textContent="رویداد امروز";
+   const title=document.createElement("div");title.className="exam-title";title.textContent="امتحان: "+exam.subject;
+   const detail=document.createElement("div");detail.className="exam-detail";detail.textContent=exam.jalali+" · ساعت شروع ۸ صبح";
+   info.append(label,title,detail);els.examBanner.append(icon,info);
+  });
+ }else els.examBanner.classList.remove("show");
  els.dateTitle.textContent=fmt.format(fromKey(selected));els.total.textContent=nums.format(total);els.done.textContent=nums.format(done);els.percent.textContent=nums.format(pct)+"٪";els.progressText.textContent=nums.format(done)+" از "+nums.format(total)+" کار";els.fill.style.width=pct+"%";
  renderCalendar();
+ renderReport();
  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
  const shown=arr.filter(x=>filter==="all"||(filter==="done"?x.done:!x.done)).slice().sort((a,b)=>{if(a.start&&b.start)return a.start.localeCompare(b.start);if(a.start)return -1;if(b.start)return 1;return 0});
  els.list.replaceChildren();
@@ -227,6 +300,7 @@ els.form.addEventListener("submit",e=>{
 });
 els.cancel.addEventListener("click",reset);
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;render()}));
+document.querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",()=>{reportMode=b.dataset.report;renderReport()}));
 $("prev").addEventListener("click",()=>{const d=fromKey(selected);d.setDate(d.getDate()-1);setDate(toKey(d))});
 $("next").addEventListener("click",()=>{const d=fromKey(selected);d.setDate(d.getDate()+1);setDate(toKey(d))});
 $("today").addEventListener("click",()=>setDate(toKey(new Date())));
@@ -234,15 +308,16 @@ $("monthPrev").addEventListener("click",()=>moveMonth(-1));
 $("monthNext").addEventListener("click",()=>moveMonth(1));
 function moveMonth(step){const currentDay=persianDayNumber(fromKey(selected)),targetStart=shiftPersianMonth(monthCursor,step),last=persianMonthLength(targetStart),target=new Date(targetStart);target.setDate(targetStart.getDate()+Math.min(currentDay,last)-1);setDate(toKey(target))}
 els.picker.addEventListener("change",()=>{if(els.picker.value)setDate(els.picker.value)});
-$("export").addEventListener("click",()=>{const days={};Object.keys(store).forEach(k=>{if(datePattern.test(k)&&Array.isArray(store[k]))days[k]=store[k]});const backup={app:"Hamed Daily Planner",version:2,days:days,routine:routineItems(),routineDone:store.__routineDone||{}};const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="hamed-planner-backup-"+selected+".json";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);toast("نسخه‌ی پشتیبان دریافت شد.")});
+$("export").addEventListener("click",()=>{const days={};Object.keys(store).forEach(k=>{if(datePattern.test(k)&&Array.isArray(store[k]))days[k]=store[k]});const backup={app:"Hamed Daily Planner",version:3,days:days,routine:routineItems(),routineDone:store.__routineDone||{},exams:Array.isArray(store.__exams)?store.__exams:[]};const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="hamed-planner-backup-"+selected+".json";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);toast("نسخه‌ی پشتیبان دریافت شد.")});
 $("import").addEventListener("click",()=>els.importFile.click());
 els.importFile.addEventListener("change",async()=>{
  const file=els.importFile.files&&els.importFile.files[0];if(!file)return;
  try{
   const data=JSON.parse(await file.text()),days=data&&data.days;if(!days||typeof days!=="object"||Array.isArray(days))throw Error("bad");
   const clean={__routine:[],__routineDone:{}};
-  Object.keys(days).forEach(date=>{if(!datePattern.test(date)||!Array.isArray(days[date]))return;clean[date]=days[date].filter(t=>t&&typeof t.title==="string").map(t=>({id:typeof t.id==="string"?t.id:id(),title:t.title.slice(0,100),start:typeof t.start==="string"?t.start:"",end:typeof t.end==="string"?t.end:"",note:typeof t.note==="string"?t.note.slice(0,400):"",done:!!t.done}))});
+  Object.keys(days).forEach(date=>{if(!datePattern.test(date)||!Array.isArray(days[date]))return;clean[date]=days[date].filter(t=>t&&typeof t.title==="string"&&!(typeof t.id==="string"&&t.id.indexOf("exam-")===0)&&t.title.indexOf("امتحان ")!==0).map(t=>({id:typeof t.id==="string"?t.id:id(),title:t.title.slice(0,100),start:typeof t.start==="string"?t.start:"",end:typeof t.end==="string"?t.end:"",note:typeof t.note==="string"?t.note.slice(0,400):"",done:!!t.done}))});
   const sourceRoutine=Array.isArray(data.routine)?data.routine:[];clean.__routine=sourceRoutine.filter(t=>t&&typeof t.title==="string").map(t=>({id:typeof t.id==="string"?t.id:id(),title:t.title.slice(0,100),start:typeof t.start==="string"?t.start:"",end:typeof t.end==="string"?t.end:"",note:typeof t.note==="string"?t.note.slice(0,400):""}));
+  clean.__exams=Array.isArray(data.exams)?data.exams.filter(e=>e&&datePattern.test(e.date)&&typeof e.subject==="string").map(e=>({id:typeof e.id==="string"?e.id:id(),date:e.date,jalali:typeof e.jalali==="string"?e.jalali:"",subject:e.subject,short:typeof e.short==="string"?e.short:e.subject})):((Array.isArray(store.__exams)?store.__exams:[]));
   const routineIds=clean.__routine.map(t=>t.id);const sourceDone=data.routineDone&&typeof data.routineDone==="object"?data.routineDone:{};
   Object.keys(sourceDone).forEach(date=>{if(datePattern.test(date)&&Array.isArray(sourceDone[date]))clean.__routineDone[date]=sourceDone[date].filter(x=>routineIds.includes(x))});
   const hasDates=Object.keys(clean).some(k=>datePattern.test(k));if(!hasDates&&!clean.__routine.length)throw Error("empty");
