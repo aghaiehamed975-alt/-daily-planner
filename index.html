@@ -110,6 +110,57 @@ const datePattern=/^\d{4}-\d{2}-\d{2}$/;
 const toKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 const fromKey=k=>{const a=k.split("-").map(Number);return new Date(a[0],a[1]-1,a[2],12)};
 let selected=toKey(new Date()),monthCursor=persianMonthStart(new Date()),filter="all",editing=null,store=load();
+
+function seedDefaults(){
+ const routineDefaults=[
+  ["routine-shadow","سایه زدن"],
+  ["routine-room-home","مرتب کردن اتاق و خانه"],
+  ["routine-reading","کتاب خواندن"],
+  ["routine-course","دیدن دوره"],
+  ["routine-self-kindness","خودمهربانی"],
+  ["routine-mirror-talk","حرف زدن مثبت با خود در آیینه"],
+  ["routine-sleep-before-midnight","خوابیدن قبل از ساعت ۱۲"]
+ ];
+ if(!Array.isArray(store.__routine))store.__routine=[];
+ const knownTitles=new Set(store.__routine.map(t=>(t.title||"").trim()));
+ routineDefaults.forEach(([taskId,title])=>{
+  if(!store.__routine.some(t=>t.id===taskId)&&!knownTitles.has(title)){
+   store.__routine.push({id:taskId,title,start:"",end:"",note:""});
+  }
+ });
+ const exams=[
+  ["2026-12-28","1405/10/7","دینی"],
+  ["2026-12-30","1405/10/9","مدیریت خانواده"],
+  ["2027-01-02","1405/10/12","زبان خارجی"],
+  ["2027-01-04","1405/10/14","هندسه"],
+  ["2027-01-07","1405/10/17","شیمی"],
+  ["2027-01-09","1405/10/19","سلامت و بهداشت"],
+  ["2027-01-11","1405/10/21","عربی"],
+  ["2027-01-13","1405/10/23","حسابان"],
+  ["2027-01-16","1405/10/26","فیزیک"],
+  ["2027-01-18","1405/10/28","فارسی"],
+  ["2027-01-20","1405/10/30","اجتماعی"],
+  ["2027-01-23","1405/11/3","گسسته"]
+ ];
+ exams.forEach(([date,jalali,subject])=>{
+  if(!Array.isArray(store[date]))store[date]=[];
+  const title="امتحان "+subject;
+  if(!store[date].some(t=>t.title===title||t.id==="exam-"+date)){
+   store[date].push({
+    id:"exam-"+date,
+    title,
+    start:"08:00",
+    end:"",
+    note:"برنامه امتحانی پایه دوازدهم رشته ریاضی؛ "+jalali+"؛ ساعت شروع طبق تصویر: ۸ صبح.",
+    done:false
+   });
+  }
+ });
+ store.__seedVersion=2;
+ save();
+}
+
+seedDefaults();
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");if(!x||typeof x!=="object"||Array.isArray(x))return {__routine:[],__routineDone:{}};if(!Array.isArray(x.__routine))x.__routine=[];if(!x.__routineDone||typeof x.__routineDone!=="object"||Array.isArray(x.__routineDone))x.__routineDone={};return x}catch(e){return {__routine:[],__routineDone:{}}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){toast("ذخیره‌سازی در مرورگر ممکن نشد؛ فضای ذخیره را بررسی کن.");return false}}
 function dayItems(key=selected){return Array.isArray(store[key])?store[key]:[]}
