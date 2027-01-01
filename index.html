@@ -19,6 +19,10 @@ h1{margin:16px 0 6px;font-size:clamp(28px,5vw,46px);line-height:1.55}h1 span{col
 .datebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:27px;padding-top:20px;border-top:1px solid rgba(147,209,208,.13)}.date-label{font-size:11px;color:var(--muted)}#dateTitle{font-size:15px;font-weight:700;margin-top:5px}.date-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .btn,.icon-btn,.filter{border:1px solid var(--line);border-radius:11px;color:var(--text);background:rgba(6,18,25,.58);transition:.2s}.btn{padding:9px 13px;font-size:12px}.icon-btn{width:37px;height:37px;font-size:16px}.btn:hover,.icon-btn:hover,.filter:hover{border-color:rgba(91,224,208,.5);background:rgba(54,158,155,.13)}
 .date-wrap{position:relative}.date-wrap input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+
+.calendar-panel{margin:17px 0}.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.calendar-head h2{font-size:17px;margin:0}.calendar-month-actions{display:flex;align-items:center;gap:9px}.calendar-month-actions strong{font-size:13px;min-width:120px;text-align:center;color:#dff9f5}.calendar-nav{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:rgba(6,18,25,.58);color:var(--teal);font-size:20px}.calendar-weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.calendar-weekday{text-align:center;color:var(--muted);font-size:10px;padding:7px 0}.calendar-cell{min-width:0;min-height:70px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px;padding:9px;border:1px solid rgba(130,201,202,.13);border-radius:13px;background:rgba(5,17,24,.46);color:var(--text);text-align:right}.calendar-cell.selected{border-color:rgba(91,224,208,.65);background:linear-gradient(145deg,rgba(43,153,151,.22),rgba(10,35,44,.72));box-shadow:inset 0 0 0 1px rgba(91,224,208,.12),0 0 18px rgba(48,170,167,.1)}.calendar-cell.today:not(.selected){border-color:rgba(105,201,237,.45)}.calendar-cell:disabled{opacity:.18}.calendar-day{font-size:13px;font-weight:800}.calendar-count{font-size:9px;color:#a8dcd7;white-space:nowrap}.calendar-meter{width:100%;height:4px;border-radius:9px;overflow:hidden;background:rgba(185,229,228,.09)}.calendar-meter span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));border-radius:9px}.calendar-empty{min-height:70px}.routine-field{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid rgba(91,224,208,.2);border-radius:12px;background:rgba(63,203,189,.07)}.routine-field input{accent-color:#5be0d0;width:16px;height:16px;margin:2px 0 0}.routine-field label{font-size:11px;line-height:1.8;color:#bfe9e5}.routine-field small{display:block;color:var(--muted);font-size:10px}
+@media(max-width:520px){.calendar-panel{padding:13px}.calendar-weekdays,.calendar-grid{gap:4px}.calendar-cell{min-height:56px;padding:6px 5px;border-radius:10px}.calendar-empty{min-height:56px}.calendar-day{font-size:12px}.calendar-count{font-size:8px}.calendar-month-actions{gap:5px}.calendar-month-actions strong{min-width:100px;font-size:12px}.calendar-nav{width:30px;height:30px}}
+
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0}.stat,.panel{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(13px);box-shadow:0 13px 42px rgba(0,0,0,.16)}.stat{padding:15px 18px;border-radius:17px}.stat-label{color:var(--muted);font-size:11px;margin-bottom:7px}.stat-value{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums}.teal{color:var(--teal)}
 .layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.78fr);gap:16px;align-items:start}.panel{border-radius:22px;padding:20px}.panel-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:15px}.panel h2{font-size:17px;margin:0}.hint{font-size:11px;color:var(--muted);margin-top:5px}
 .progress{margin:8px 0 18px}.progress-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px}.track{height:7px;border-radius:99px;background:rgba(185,229,228,.09);overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal),var(--green));border-radius:99px;box-shadow:0 0 18px rgba(84,223,208,.4);transition:width .25s}
@@ -42,6 +46,20 @@ h1{margin:16px 0 6px;font-size:clamp(28px,5vw,46px);line-height:1.55}h1 span{col
       <button class="icon-btn" id="next" aria-label="روز بعد">›</button>
     </div></div>
   </section>
+  <section class="panel calendar-panel" aria-label="تقویم ماهانه">
+    <div class="calendar-head">
+      <div><h2>تقویم برنامه</h2><div class="hint">هر روز را انتخاب کن تا کارهای همان روز را ببینی.</div></div>
+      <div class="calendar-month-actions">
+        <button class="calendar-nav" id="monthPrev" type="button" aria-label="ماه قبل">‹</button>
+        <strong id="monthTitle">—</strong>
+        <button class="calendar-nav" id="monthNext" type="button" aria-label="ماه بعد">›</button>
+      </div>
+    </div>
+    <div class="calendar-weekdays" aria-hidden="true">
+      <div class="calendar-weekday">شنبه</div><div class="calendar-weekday">یکشنبه</div><div class="calendar-weekday">دوشنبه</div><div class="calendar-weekday">سه‌شنبه</div><div class="calendar-weekday">چهارشنبه</div><div class="calendar-weekday">پنجشنبه</div><div class="calendar-weekday">جمعه</div>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </section>
   <section class="stats">
     <div class="stat"><div class="stat-label">کل کارها</div><div class="stat-value" id="total">۰</div></div>
     <div class="stat"><div class="stat-label">انجام‌شده</div><div class="stat-value teal" id="done">۰</div></div>
@@ -61,6 +79,7 @@ h1{margin:16px 0 6px;font-size:clamp(28px,5vw,46px);line-height:1.55}h1 span{col
         <div class="field"><label for="title">عنوان کار</label><input id="title" maxlength="100" placeholder="مثلاً مطالعه‌ی ریاضی" required></div>
         <div class="times"><div class="field"><label for="start">ساعت شروع (اختیاری)</label><input id="start" type="time"></div><div class="field"><label for="end">ساعت پایان (اختیاری)</label><input id="end" type="time"></div></div>
         <div class="field"><label for="note">یادداشت (اختیاری)</label><textarea id="note" maxlength="400" placeholder="جزئیات کوتاه برای این کار..."></textarea></div>
+        <div class="routine-field field"><input id="repeat" type="checkbox"><label for="repeat">این کار جزو برنامه ثابت من است<small>در تمام روزها نمایش داده می‌شود؛ تیک انجام‌شدن هر روز جداگانه ذخیره می‌شود.</small></label></div>
         <button class="primary" id="submit" type="submit">＋ افزودن به برنامه</button>
         <button class="btn cancel" id="cancel" type="button">لغو ویرایش</button>
       </form>
@@ -72,56 +91,112 @@ h1{margin:16px 0 6px;font-size:clamp(28px,5vw,46px);line-height:1.55}h1 span{col
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+
 (function(){
 "use strict";
 const KEY="hamed-daily-planner-v1";
 const $=id=>document.getElementById(id);
-const els={dateTitle:$("dateTitle"),picker:$("datePicker"),total:$("total"),done:$("done"),percent:$("percent"),progressText:$("progressText"),fill:$("progressFill"),list:$("taskList"),form:$("taskForm"),title:$("title"),start:$("start"),end:$("end"),note:$("note"),submit:$("submit"),cancel:$("cancel"),importFile:$("importFile")};
+const els={dateTitle:$("dateTitle"),picker:$("datePicker"),total:$("total"),done:$("done"),percent:$("percent"),progressText:$("progressText"),fill:$("progressFill"),list:$("taskList"),form:$("taskForm"),title:$("title"),start:$("start"),end:$("end"),note:$("note"),repeat:$("repeat"),submit:$("submit"),cancel:$("cancel"),importFile:$("importFile"),calendarGrid:$("calendarGrid"),monthTitle:$("monthTitle")};
 const fmt=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+const monthFmt=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{year:"numeric",month:"long"});
+const dayFmt=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{day:"numeric"});
 const nums=new Intl.NumberFormat("fa-IR");
+const datePattern=/^\d{4}-\d{2}-\d{2}$/;
 const toKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 const fromKey=k=>{const a=k.split("-").map(Number);return new Date(a[0],a[1]-1,a[2],12)};
-let selected=toKey(new Date()),filter="all",editing=null,store=load();
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");return x&&typeof x==="object"&&!Array.isArray(x)?x:{}}catch(e){return {}}}
+let selected=toKey(new Date()),monthCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1,12),filter="all",editing=null,store=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");if(!x||typeof x!=="object"||Array.isArray(x))return {__routine:[],__routineDone:{}};if(!Array.isArray(x.__routine))x.__routine=[];if(!x.__routineDone||typeof x.__routineDone!=="object"||Array.isArray(x.__routineDone))x.__routineDone={};return x}catch(e){return {__routine:[],__routineDone:{}}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){toast("ذخیره‌سازی در مرورگر ممکن نشد؛ فضای ذخیره را بررسی کن.");return false}}
-function items(){return Array.isArray(store[selected])?store[selected]:[]}
+function dayItems(key=selected){return Array.isArray(store[key])?store[key]:[]}
+function routineItems(){return Array.isArray(store.__routine)?store.__routine:[]}
+function routineDoneIds(key=selected){const d=store.__routineDone&&store.__routineDone[key];return Array.isArray(d)?d:[]}
+function items(){const doneIds=routineDoneIds();return routineItems().map(t=>Object.assign({},t,{done:doneIds.includes(t.id),isRoutine:true})).concat(dayItems().map(t=>Object.assign({},t,{isRoutine:false})))}
 function id(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)}
 let toastTimer;
 function toast(s){const t=$("toast");t.textContent=s;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
-function reset(){els.form.reset();editing=null;els.submit.textContent="＋ افزودن به برنامه";els.cancel.classList.remove("show");$("formHeading").textContent="افزودن به برنامه"}
-function setDate(k){selected=k;els.picker.value=k;reset();render()}
+function reset(){els.form.reset();editing=null;els.repeat.disabled=false;els.submit.textContent="＋ افزودن به برنامه";els.cancel.classList.remove("show");$("formHeading").textContent="افزودن به برنامه"}
+function setDate(k){selected=k;const d=fromKey(k);monthCursor=new Date(d.getFullYear(),d.getMonth(),1,12);els.picker.value=k;reset();render()}
+function daySummary(key){const routines=routineItems(),checked=routineDoneIds(key),daily=dayItems(key);const total=routines.length+daily.length;const done=routines.filter(t=>checked.includes(t.id)).length+daily.filter(t=>t.done).length;return {total,done}}
+function renderCalendar(){
+ const year=monthCursor.getFullYear(),month=monthCursor.getMonth(),first=new Date(year,month,1,12),offset=(first.getDay()+1)%7,days=new Date(year,month+1,0).getDate(),cellCount=Math.ceil((offset+days)/7)*7;
+ els.monthTitle.textContent=monthFmt.format(first);
+ els.calendarGrid.replaceChildren();
+ const today=toKey(new Date());
+ for(let i=0;i<cellCount;i++){
+  const day=i-offset+1;
+  if(day<1||day>days){const blank=document.createElement("div");blank.className="calendar-empty";els.calendarGrid.append(blank);continue}
+  const date=new Date(year,month,day,12),key=toKey(date),summary=daySummary(key);
+  const button=document.createElement("button");button.type="button";button.className="calendar-cell"+(key===selected?" selected":"")+(key===today?" today":"");button.setAttribute("aria-label",fmt.format(date));button.setAttribute("aria-pressed",key===selected?"true":"false");
+  const number=document.createElement("span");number.className="calendar-day";number.textContent=dayFmt.format(date);button.append(number);
+  if(summary.total){
+   const count=document.createElement("span");count.className="calendar-count";count.textContent=nums.format(summary.done)+"/"+nums.format(summary.total)+" کار";button.append(count);
+   const meter=document.createElement("span");meter.className="calendar-meter";const fill=document.createElement("span");fill.style.width=Math.round(summary.done/summary.total*100)+"%";meter.append(fill);button.append(meter);
+  }else{
+   const empty=document.createElement("span");empty.className="calendar-count";empty.textContent="بدون کار";button.append(empty);
+  }
+  button.addEventListener("click",()=>setDate(key));els.calendarGrid.append(button);
+ }
+}
 function render(){
  const arr=items(),done=arr.filter(x=>x.done).length,total=arr.length,pct=total?Math.round(done/total*100):0;
  els.dateTitle.textContent=fmt.format(fromKey(selected));els.total.textContent=nums.format(total);els.done.textContent=nums.format(done);els.percent.textContent=nums.format(pct)+"٪";els.progressText.textContent=nums.format(done)+" از "+nums.format(total)+" کار";els.fill.style.width=pct+"%";
+ renderCalendar();
  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
  const shown=arr.filter(x=>filter==="all"||(filter==="done"?x.done:!x.done)).slice().sort((a,b)=>{if(a.start&&b.start)return a.start.localeCompare(b.start);if(a.start)return -1;if(b.start)return 1;return 0});
  els.list.replaceChildren();
- if(!shown.length){const box=document.createElement("div");box.className="empty";const star=document.createElement("div");star.className="star";star.textContent="✧";const strong=document.createElement("strong"),small=document.createElement("span");if(!total){strong.textContent="هنوز کاری برای این روز ثبت نکردی.";small.textContent="از بخش افزودن به برنامه، اولین قدمت را ثبت کن."}else if(filter==="done"){strong.textContent="هنوز کاری تیک نخورده.";small.textContent="وقتی کاری را تمام کردی، تیکش را بزن."}else{strong.textContent="همه‌ی کارها انجام شده‌اند.";small.textContent="امروز را با همین قدم‌ها جلو بردی."}box.append(star,strong,small);els.list.append(box);return}
+ if(!shown.length){const box=document.createElement("div");box.className="empty";const star=document.createElement("div");star.className="star";star.textContent="✧";const strong=document.createElement("strong"),small=document.createElement("span");if(!total){strong.textContent="هنوز کاری برای این روز ثبت نکردی.";small.textContent="از بخش افزودن به برنامه، اولین قدمت را ثبت کن؛ می‌توانی آن را برای همه روزها تکرار کنی."}else if(filter==="done"){strong.textContent="هنوز کاری تیک نخورده.";small.textContent="وقتی کاری را تمام کردی، تیکش را بزن."}else{strong.textContent="همه‌ی کارها انجام شده‌اند.";small.textContent="امروز را با همین قدم‌ها جلو بردی."}box.append(star,strong,small);els.list.append(box);return}
  shown.forEach(task=>{
   const card=document.createElement("article");card.className="task"+(task.done?" done":"");
-  const check=document.createElement("input");check.type="checkbox";check.className="check";check.checked=!!task.done;check.setAttribute("aria-label","علامت‌زدن کار به‌عنوان انجام‌شده");check.addEventListener("change",()=>update(task.id,{done:check.checked}));
+  const check=document.createElement("input");check.type="checkbox";check.className="check";check.checked=!!task.done;check.setAttribute("aria-label","علامت‌زدن کار به‌عنوان انجام‌شده");check.addEventListener("change",()=>{if(task.isRoutine)updateRoutineDone(task.id,check.checked);else update(task.id,{done:check.checked})});
   const body=document.createElement("div"),title=document.createElement("div");title.className="task-title";title.textContent=task.title;const meta=document.createElement("div");meta.className="meta";
-  const tag=document.createElement("span");tag.className="tag";tag.textContent=(task.start||task.end)?((task.start||"—")+" تا "+(task.end||"—")):"بدون زمان مشخص";meta.append(tag);if(task.done){const s=document.createElement("span");s.textContent="✓ تکمیل‌شده";meta.append(s)}body.append(title,meta);
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=(task.start||task.end)?((task.start||"—")+" تا "+(task.end||"—")):"بدون زمان مشخص";meta.append(tag);if(task.isRoutine){const fixed=document.createElement("span");fixed.className="tag";fixed.textContent="برنامه ثابت";meta.append(fixed)}if(task.done){const s=document.createElement("span");s.textContent="✓ تکمیل‌شده";meta.append(s)}body.append(title,meta);
   if(task.note){const n=document.createElement("div");n.className="note";n.textContent=task.note;body.append(n)}
   const actions=document.createElement("div");actions.className="actions";const edit=document.createElement("button");edit.type="button";edit.className="mini";edit.textContent="✎";edit.title="ویرایش";edit.addEventListener("click",()=>editTask(task));
-  const del=document.createElement("button");del.type="button";del.className="mini delete";del.textContent="×";del.title="حذف";del.addEventListener("click",()=>remove(task.id));actions.append(edit,del);card.append(check,body,actions);els.list.append(card)
+  const del=document.createElement("button");del.type="button";del.className="mini delete";del.textContent="×";del.title="حذف";del.addEventListener("click",()=>remove(task.id,task.isRoutine));actions.append(edit,del);card.append(check,body,actions);els.list.append(card)
  })
 }
-function update(taskId,changes){const a=items(),i=a.findIndex(x=>x.id===taskId);if(i<0)return;a[i]=Object.assign({},a[i],changes);store[selected]=a;save();render()}
-function editTask(t){editing=t.id;els.title.value=t.title||"";els.start.value=t.start||"";els.end.value=t.end||"";els.note.value=t.note||"";els.submit.textContent="ذخیره‌ی تغییرات";els.cancel.classList.add("show");$("formHeading").textContent="ویرایش کار";els.title.focus()}
-function remove(taskId){const a=items(),t=a.find(x=>x.id===taskId);if(!t||!confirm("این کار از برنامه حذف شود؟"))return;store[selected]=a.filter(x=>x.id!==taskId);save();if(editing===taskId)reset();render();toast("کار حذف شد.")}
-els.form.addEventListener("submit",e=>{e.preventDefault();const title=els.title.value.trim(),start=els.start.value,end=els.end.value,note=els.note.value.trim();if(!title){els.title.focus();return}if(start&&end&&end<=start){toast("ساعت پایان باید بعد از ساعت شروع باشد.");els.end.focus();return}const a=items();if(editing){const i=a.findIndex(x=>x.id===editing);if(i>=0)a[i]=Object.assign({},a[i],{title,start,end,note});store[selected]=a;save();reset();render();toast("تغییرات ذخیره شد.")}else{a.push({id:id(),title,start,end,note,done:false});store[selected]=a;save();reset();filter="all";render();toast("کار به برنامه اضافه شد.")}});
+function update(taskId,changes){const a=dayItems(),i=a.findIndex(x=>x.id===taskId);if(i<0)return;a[i]=Object.assign({},a[i],changes);store[selected]=a;save();render()}
+function updateRoutineDone(taskId,checked){if(!store.__routineDone||typeof store.__routineDone!=="object")store.__routineDone={};const ids=routineDoneIds().filter(x=>x!==taskId);if(checked)ids.push(taskId);store.__routineDone[selected]=ids;save();render()}
+function editTask(t){editing={id:t.id,isRoutine:!!t.isRoutine};els.title.value=t.title||"";els.start.value=t.start||"";els.end.value=t.end||"";els.note.value=t.note||"";els.repeat.checked=!!t.isRoutine;els.repeat.disabled=!!t.isRoutine;els.submit.textContent="ذخیره‌ی تغییرات";els.cancel.classList.add("show");$("formHeading").textContent=t.isRoutine?"ویرایش کار ثابت":"ویرایش کار";els.title.focus()}
+function remove(taskId,isRoutine){if(isRoutine){const t=routineItems().find(x=>x.id===taskId);if(!t||!confirm("این کار ثابت از تمام روزها حذف شود؟"))return;store.__routine=routineItems().filter(x=>x.id!==taskId);Object.keys(store.__routineDone||{}).forEach(date=>{store.__routineDone[date]=routineDoneIds(date).filter(x=>x!==taskId)});}else{const a=dayItems(),t=a.find(x=>x.id===taskId);if(!t||!confirm("این کار از برنامه‌ی این روز حذف شود؟"))return;store[selected]=a.filter(x=>x.id!==taskId)}save();if(editing&&editing.id===taskId)reset();render();toast("کار حذف شد.")}
+els.form.addEventListener("submit",e=>{
+ e.preventDefault();const title=els.title.value.trim(),start=els.start.value,end=els.end.value,note=els.note.value.trim(),repeat=els.repeat.checked;
+ if(!title){els.title.focus();return}if(start&&end&&end<=start){toast("ساعت پایان باید بعد از ساعت شروع باشد.");els.end.focus();return}
+ if(editing){
+  if(editing.isRoutine){const a=routineItems(),i=a.findIndex(x=>x.id===editing.id);if(i>=0)a[i]=Object.assign({},a[i],{title,start,end,note});store.__routine=a;toast("برنامه ثابت به‌روزرسانی شد.")}
+  else{const a=dayItems(),i=a.findIndex(x=>x.id===editing.id);if(i>=0){const updated=Object.assign({},a[i],{title,start,end,note});if(repeat){store.__routine=routineItems().concat([{id:updated.id,title,start,end,note}]);store[selected]=a.filter(x=>x.id!==editing.id);toast("کار به برنامه ثابت منتقل شد.")}else{a[i]=updated;store[selected]=a;toast("تغییرات ذخیره شد.")}}}
+ }else if(repeat){store.__routine=routineItems().concat([{id:id(),title,start,end,note}]);toast("به برنامه ثابت اضافه شد و در همه روزها نمایش داده می‌شود.")}
+ else{const a=dayItems();a.push({id:id(),title,start,end,note,done:false});store[selected]=a;toast("کار به برنامه این روز اضافه شد.")}
+ save();reset();filter="all";render();
+});
 els.cancel.addEventListener("click",reset);
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;render()}));
 $("prev").addEventListener("click",()=>{const d=fromKey(selected);d.setDate(d.getDate()-1);setDate(toKey(d))});
 $("next").addEventListener("click",()=>{const d=fromKey(selected);d.setDate(d.getDate()+1);setDate(toKey(d))});
 $("today").addEventListener("click",()=>setDate(toKey(new Date())));
+$("monthPrev").addEventListener("click",()=>moveMonth(-1));
+$("monthNext").addEventListener("click",()=>moveMonth(1));
+function moveMonth(step){const current=fromKey(selected),target=new Date(monthCursor.getFullYear(),monthCursor.getMonth()+step,1,12),last=new Date(target.getFullYear(),target.getMonth()+1,0).getDate();target.setDate(Math.min(current.getDate(),last));setDate(toKey(target))}
 els.picker.addEventListener("change",()=>{if(els.picker.value)setDate(els.picker.value)});
-$("export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({app:"Hamed Daily Planner",version:1,days:store},null,2)],{type:"application/json;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="hamed-planner-backup-"+selected+".json";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);toast("نسخه‌ی پشتیبان دریافت شد.")});
+$("export").addEventListener("click",()=>{const days={};Object.keys(store).forEach(k=>{if(datePattern.test(k)&&Array.isArray(store[k]))days[k]=store[k]});const backup={app:"Hamed Daily Planner",version:2,days:days,routine:routineItems(),routineDone:store.__routineDone||{}};const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="hamed-planner-backup-"+selected+".json";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);toast("نسخه‌ی پشتیبان دریافت شد.")});
 $("import").addEventListener("click",()=>els.importFile.click());
-els.importFile.addEventListener("change",async()=>{const file=els.importFile.files&&els.importFile.files[0];if(!file)return;try{const data=JSON.parse(await file.text()),days=data&&data.days;if(!days||typeof days!=="object"||Array.isArray(days))throw Error("bad");const clean={};Object.keys(days).forEach(date=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Array.isArray(days[date]))return;clean[date]=days[date].filter(t=>t&&typeof t.title==="string").map(t=>({id:typeof t.id==="string"?t.id:id(),title:t.title.slice(0,100),start:typeof t.start==="string"?t.start:"",end:typeof t.end==="string"?t.end:"",note:typeof t.note==="string"?t.note.slice(0,400):"",done:!!t.done}))});if(!Object.keys(clean).length)throw Error("empty");if(!confirm("با واردکردن این نسخه، برنامه‌ی فعلی این مرورگر جایگزین می‌شود. ادامه می‌دهی؟"))return;store=clean;if(save()){setDate(selected);toast("نسخه‌ی پشتیبان وارد شد.")}}catch(e){toast("فایل انتخاب‌شده نسخه‌ی پشتیبان معتبر این برنامه نیست.")}finally{els.importFile.value=""}});
+els.importFile.addEventListener("change",async()=>{
+ const file=els.importFile.files&&els.importFile.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text()),days=data&&data.days;if(!days||typeof days!=="object"||Array.isArray(days))throw Error("bad");
+  const clean={__routine:[],__routineDone:{}};
+  Object.keys(days).forEach(date=>{if(!datePattern.test(date)||!Array.isArray(days[date]))return;clean[date]=days[date].filter(t=>t&&typeof t.title==="string").map(t=>({id:typeof t.id==="string"?t.id:id(),title:t.title.slice(0,100),start:typeof t.start==="string"?t.start:"",end:typeof t.end==="string"?t.end:"",note:typeof t.note==="string"?t.note.slice(0,400):"",done:!!t.done}))});
+  const sourceRoutine=Array.isArray(data.routine)?data.routine:[];clean.__routine=sourceRoutine.filter(t=>t&&typeof t.title==="string").map(t=>({id:typeof t.id==="string"?t.id:id(),title:t.title.slice(0,100),start:typeof t.start==="string"?t.start:"",end:typeof t.end==="string"?t.end:"",note:typeof t.note==="string"?t.note.slice(0,400):""}));
+  const routineIds=clean.__routine.map(t=>t.id);const sourceDone=data.routineDone&&typeof data.routineDone==="object"?data.routineDone:{};
+  Object.keys(sourceDone).forEach(date=>{if(datePattern.test(date)&&Array.isArray(sourceDone[date]))clean.__routineDone[date]=sourceDone[date].filter(x=>routineIds.includes(x))});
+  const hasDates=Object.keys(clean).some(k=>datePattern.test(k));if(!hasDates&&!clean.__routine.length)throw Error("empty");
+  if(!confirm("با واردکردن این نسخه، برنامه‌ی فعلی این مرورگر جایگزین می‌شود. ادامه می‌دهی؟"))return;
+  store=clean;if(save()){setDate(selected);toast("نسخه‌ی پشتیبان وارد شد.")}
+ }catch(e){toast("فایل انتخاب‌شده نسخه‌ی پشتیبان معتبر این برنامه نیست.")}finally{els.importFile.value=""}
+});
 els.picker.value=selected;render();
 })();
+
 </script>
 </body>
 </html>
